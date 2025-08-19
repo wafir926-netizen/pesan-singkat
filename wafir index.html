@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesan dari Hati</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(to right bottom, #a7b7e3, #e0a7e3);
+            /* Gradien warna yang lembut */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: #2d3748;
+            /* Warna teks gelap yang lembut */
+        }
+
+        .card {
+            background-color: white;
+            padding: 2.5rem;
+            /* Padding lebih besar */
+            border-radius: 1.5rem;
+            /* Sudut lebih membulat */
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            /* Bayangan lebih dramatis */
+            max-width: 700px;
+            /* Lebar maksimum yang lebih luas */
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 1s ease-out;
+            /* Animasi fade-in */
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            filter: blur(30px);
+            z-index: 0;
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            filter: blur(30px);
+            z-index: 0;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            /* Ukuran font lebih besar */
+            font-weight: 600;
+            color: #4c51bf;
+            /* Warna judul yang menarik */
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        p {
+            font-size: 1.25rem;
+            /* Ukuran font paragraf lebih besar */
+            line-height: 1.7;
+            /* Jarak antar baris lebih longgar */
+            margin-bottom: 1rem;
+            white-space: pre-wrap;
+            /* Penting untuk menjaga baris baru dari input */
+            position: relative;
+            z-index: 1;
+        }
+
+        .signature {
+            font-style: italic;
+            color: #718096;
+            /* Warna abu-abu yang lebih lembut */
+            margin-top: 2rem;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsif untuk layar kecil */
+        @media (max-width: 768px) {
+            .card {
+                padding: 1.5rem;
+                margin: 1rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <!-- Judul utama, ganti [Nama Teman/Kekasih] -->
+        <h1 id="mainTitle">Halo [ust maimun]!</h1>
+
+        <!-- Paragraf pertama, ganti seluruh teks di sini -->
+        <p id="messageText1">
+            saya bahrul wafir murid anda yang sangat mengagumi anda dengan ini saya dengan hormat
+            meminta kepada kakanda ust maimun yang terhormat supaya di kelas tidak makna terus
+        </p>
+
+        <!-- Paragraf kedua (opsional), bisa dihapus atau diganti -->
+        <p id="messageText2">
+            terima kasih salam hangat dari saya
+        </p>
+
+        <!-- Tanda tangan, ganti [Nama Anda] -->
+        <p class="signature" id="signatureText">
+            Dengan cinta, <br>- [bahrul wafir]
+        </p>
+    </div>
+
+    <script>
+        // Fungsi untuk mengupdate teks di halaman
+        // Anda bisa memanggil fungsi ini dari console browser saat debugging
+        // atau jika Anda ingin menambahkan input form di masa depan.
+        function updateContent(title, msg1, msg2, signature) {
+            document.getElementById('mainTitle').innerText = title;
+            document.getElementById('messageText1').innerText = msg1;
+            if (msg2) {
+                document.getElementById('messageText2').innerText = msg2;
+                document.getElementById('messageText2').style.display = 'block'; // Tampilkan jika ada teks
+            } else {
+                document.getElementById('messageText2').style.display = 'none'; // Sembunyikan jika tidak ada teks
+            }
+            document.getElementById('signatureText').innerHTML = signature;
+        }
+
+        // Contoh cara mengubah teks secara manual setelah halaman dimuat:
+        // Anda tidak perlu menggunakan ini jika Anda mengubah langsung di HTML
+        // Tapi ini menunjukkan bagaimana JavaScript bisa memanipulasi konten.
+        window.onload = function () {
+            // Contoh penggunaan:
+            // updateContent(
+            //     "Untuk Sahabatku Tercinta!",
+            //     "Aku ingin mengucapkan terima kasih atas semua dukunganmu selama ini. Kamu adalah teman terbaik yang pernah kumiliki.",
+            //     "Semoga persahabatan kita langgeng selamanya ya!",
+            //     "Salam sayang, <br>- Budi"
+            // );
+        };
+    </script>
+
+</body>
+
+</html>
